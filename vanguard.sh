@@ -1,5 +1,12 @@
 #!/bin/bash
 
+source ./lib/core.sh
+
+check_permissions
+detect_os
+
+log_event "Vanguard session started on $OS_TYPE"
+
 show_help() {
     echo "Vanguard CLI - Automated Cloud Provisioning"
     echo "Usage: ./vanguard.sh [FLAGS]"
@@ -11,15 +18,25 @@ show_help() {
 
 while getopts "dwsh" option; do
     case "$option" in
-        d) echo "[DATA FLOW] Redirecting to Docker Pipeline...";;
-        w) echo "[DATA FLOW] Redirecting to Web Pipeline...";;
-        s) echo "[DATA FLOW] Redirecting to Security Pipeline...";;
+        d)
+            log_event "Routing: Flag -d detected. Starting Docker Pipeline."
+            echo "[DATA FLOW] Redirecting to Docker Pipeline..."
+        ;;
+        w)
+            log_event "Routing: Flag -w detected. Starting Web Pipeline."
+            echo "[DATA FLOW] Redirecting to Web Pipeline..."
+        ;;
+        s)
+            log_event "Routing: Flag -s detected. Starting Security Pipeline."
+            echo "[DATA FLOW] Redirecting to Security Pipeline..."
+        ;;
         h) show_help; exit 0;;
         *) show_help; exit 1;;
     esac
 done
 
 if [ $# -eq 0 ]; then
+    log_event "Routing: No flags provided. Entering Interactive Mode."
     echo "------------------------------------------------"
     echo "Welcome to Vanguard CLI - Manual Routing Mode"
     echo "------------------------------------------------"
@@ -31,11 +48,13 @@ if [ $# -eq 0 ]; then
     do
         case $option in
             "Docker Setup")
+                log_event "User Choice: Docker Setup selected."
                 echo "[DATA FLOW] User selected Docker Pipeline."
                 # Function call will go here
                 break
             ;;
             "Web Stack Setup")
+                log_event "User Choice: Web Stack selected."
                 echo "[DATA FLOW] User selected Web Pipeline."
                 # Function call will go here
                 break
