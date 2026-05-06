@@ -1,6 +1,9 @@
 #!/bin/bash
+# shellcheck disable=SC1091
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-source ./lib/core.sh
+source "$SCRIPT_DIR/lib/core.sh"
+source "$SCRIPT_DIR/lib/docker.sh"
 
 check_permissions
 detect_os
@@ -20,7 +23,8 @@ while getopts "dwsh" option; do
     case "$option" in
         d)
             log_event "Routing: Flag -d detected. Starting Docker Pipeline."
-            echo "[DATA FLOW] Redirecting to Docker Pipeline..."
+            install_docker
+            break
         ;;
         w)
             log_event "Routing: Flag -w detected. Starting Web Pipeline."
@@ -49,8 +53,7 @@ if [ $# -eq 0 ]; then
         case $option in
             "Docker Setup")
                 log_event "User Choice: Docker Setup selected."
-                echo "[DATA FLOW] User selected Docker Pipeline."
-                # Function call will go here
+                install_docker
                 break
             ;;
             "Web Stack Setup")
