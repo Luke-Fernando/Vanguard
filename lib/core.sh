@@ -32,7 +32,7 @@ detect_os() {
             ;;
             "fedora")
                 PKG_MANAGER="dnf"
-                UPDATE_CMD="dnf upgrade --refresh"
+                UPDATE_CMD="dnf check-update"
                 INSTALL_CMD="dnf install -y"
                 REMOVE_CMD="dnf remove -y"
             ;;
